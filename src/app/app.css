@@ -1,0 +1,17 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.app-shell__main {
+  flex: 1 0 auto;
+  width: 100%;
+}

@@ -1,0 +1,300 @@
+<section class="space-y-8">
+  <header class="space-y-3">
+    <p class="font-display text-sm uppercase tracking-[0.18em] text-signal">Sell with us</p>
+    <h1 class="font-display text-4xl uppercase tracking-[0.04em] text-paper md:text-5xl">
+      Add your vehicle
+    </h1>
+    <p class="max-w-2xl text-sm leading-relaxed text-steel md:text-base">
+      Share the essential details below. Our team will call you to schedule inspection and complete the listing.
+    </p>
+  </header>
+
+  <form
+    class="space-y-6 rounded-2xl border border-steel/25 bg-panel p-5 md:p-8"
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+    novalidate
+  >
+    <div class="space-y-4">
+      <h2 class="font-display text-xl uppercase tracking-[0.06em] text-signal">Contact details</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Full name *</span>
+          <input
+            type="text"
+            formControlName="sellerName"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('sellerName')"
+          />
+          @if (controlInvalid('sellerName')) {
+            <span class="text-xs text-red-300">{{ errorMessage('sellerName') }}</span>
+          }
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Mobile *</span>
+          <input
+            type="tel"
+            formControlName="phone"
+            maxlength="10"
+            placeholder="9876543210"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('phone')"
+          />
+          @if (controlInvalid('phone')) {
+            <span class="text-xs text-red-300">{{ errorMessage('phone') }}</span>
+          }
+        </label>
+
+        <label class="block space-y-2 md:col-span-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Email</span>
+          <input
+            type="email"
+            formControlName="email"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('email')"
+          />
+          @if (controlInvalid('email')) {
+            <span class="text-xs text-red-300">{{ errorMessage('email') }}</span>
+          }
+        </label>
+      </div>
+    </div>
+
+    <div class="space-y-4 border-t border-steel/20 pt-6">
+      <h2 class="font-display text-xl uppercase tracking-[0.06em] text-signal">Vehicle basics</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Make *</span>
+          <input
+            type="text"
+            formControlName="make"
+            placeholder="Hyundai"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('make')"
+          />
+          @if (controlInvalid('make')) {
+            <span class="text-xs text-red-300">{{ errorMessage('make') }}</span>
+          }
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Model *</span>
+          <input
+            type="text"
+            formControlName="model"
+            placeholder="Creta"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('model')"
+          />
+          @if (controlInvalid('model')) {
+            <span class="text-xs text-red-300">{{ errorMessage('model') }}</span>
+          }
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Variant</span>
+          <input
+            type="text"
+            formControlName="variant"
+            placeholder="SX (O)"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+          />
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Model year *</span>
+          <input
+            type="number"
+            formControlName="modelYear"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('modelYear')"
+          />
+          @if (controlInvalid('modelYear')) {
+            <span class="text-xs text-red-300">{{ errorMessage('modelYear') }}</span>
+          }
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Fuel type *</span>
+          <select
+            formControlName="fuelType"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+          >
+            @for (option of fuelOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Transmission *</span>
+          <select
+            formControlName="transmissionType"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+          >
+            @for (option of transmissionOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Body type</span>
+          <select
+            formControlName="bodyType"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+          >
+            <option value="">Select</option>
+            @for (option of bodyOptions; track option) {
+              <option [value]="option">{{ option }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Color *</span>
+          <input
+            type="text"
+            formControlName="colorName"
+            placeholder="Polar White"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('colorName')"
+          />
+          @if (controlInvalid('colorName')) {
+            <span class="text-xs text-red-300">{{ errorMessage('colorName') }}</span>
+          }
+        </label>
+      </div>
+    </div>
+
+    <div class="space-y-4 border-t border-steel/20 pt-6">
+      <h2 class="font-display text-xl uppercase tracking-[0.06em] text-signal">Price &amp; condition</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Expected price (₹) *</span>
+          <input
+            type="number"
+            formControlName="listedPrice"
+            min="1"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('listedPrice')"
+          />
+          @if (controlInvalid('listedPrice')) {
+            <span class="text-xs text-red-300">{{ errorMessage('listedPrice') }}</span>
+          }
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Odometer (km) *</span>
+          <input
+            type="number"
+            formControlName="odometerReadingKM"
+            min="0"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('odometerReadingKM')"
+          />
+          @if (controlInvalid('odometerReadingKM')) {
+            <span class="text-xs text-red-300">{{ errorMessage('odometerReadingKM') }}</span>
+          }
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Number of owners *</span>
+          <input
+            type="number"
+            formControlName="numberOfOwners"
+            min="1"
+            max="10"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('numberOfOwners')"
+          />
+          @if (controlInvalid('numberOfOwners')) {
+            <span class="text-xs text-red-300">{{ errorMessage('numberOfOwners') }}</span>
+          }
+        </label>
+
+        <label class="flex items-center gap-3 rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-3 text-sm text-paper">
+          <input type="checkbox" formControlName="negotiable" class="size-4 accent-[var(--color-signal)]" />
+          Price is negotiable
+        </label>
+      </div>
+    </div>
+
+    <div class="space-y-4 border-t border-steel/20 pt-6">
+      <h2 class="font-display text-xl uppercase tracking-[0.06em] text-signal">Location &amp; photo</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">City *</span>
+          <input
+            type="text"
+            formControlName="city"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('city')"
+          />
+          @if (controlInvalid('city')) {
+            <span class="text-xs text-red-300">{{ errorMessage('city') }}</span>
+          }
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">State *</span>
+          <input
+            type="text"
+            formControlName="state"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('state')"
+          />
+          @if (controlInvalid('state')) {
+            <span class="text-xs text-red-300">{{ errorMessage('state') }}</span>
+          }
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Pincode</span>
+          <input
+            type="text"
+            formControlName="pincode"
+            maxlength="6"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('pincode')"
+          />
+          @if (controlInvalid('pincode')) {
+            <span class="text-xs text-red-300">{{ errorMessage('pincode') }}</span>
+          }
+        </label>
+
+        <label class="block space-y-2">
+          <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Primary image URL</span>
+          <input
+            type="url"
+            formControlName="imageUrl"
+            placeholder="https://..."
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+            [class.border-red-400]="controlInvalid('imageUrl')"
+          />
+          @if (controlInvalid('imageUrl')) {
+            <span class="text-xs text-red-300">{{ errorMessage('imageUrl') }}</span>
+          }
+        </label>
+      </div>
+    </div>
+
+    @if (submitError()) {
+      <div class="rounded-xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
+        {{ submitError() }}
+      </div>
+    }
+
+    <div class="flex flex-wrap items-center gap-3 border-t border-steel/20 pt-6">
+      <button
+        type="submit"
+        class="inline-flex rounded-full bg-signal px-5 py-2.5 text-sm font-bold text-ink transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+        [disabled]="submitting()"
+      >
+        {{ submitting() ? 'Submitting...' : 'Submit for inspection' }}
+      </button>
+      <a routerLink="/vehicles" class="text-sm text-steel transition hover:text-signal">Cancel</a>
+    </div>
+  </form>
+</section>

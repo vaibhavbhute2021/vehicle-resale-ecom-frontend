@@ -1,0 +1,49 @@
+<header class="site-header">
+  <div class="site-header__inner">
+    <a routerLink="/" class="site-header__brand" (click)="closeMenu()">
+      <span class="site-header__mark" aria-hidden="true"></span>
+      <span class="site-header__name">Vehicle Resale</span>
+    </a>
+
+    <button
+      type="button"
+      class="site-header__menu-btn"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-nav"
+      (click)="toggleMenu()"
+    >
+      <span class="sr-only">Toggle navigation</span>
+      <span class="site-header__menu-icon" [class.is-open]="menuOpen()"></span>
+    </button>
+
+    <nav
+      id="primary-nav"
+      class="site-header__nav"
+      [class.is-open]="menuOpen()"
+      aria-label="Primary"
+    >
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+      <a routerLink="/vehicles" routerLinkActive="is-active" (click)="closeMenu()">Vehicles</a>
+      <a routerLink="/seller/sell" routerLinkActive="is-active" (click)="closeMenu()">Sell</a>
+      <a routerLink="/search" routerLinkActive="is-active" (click)="closeMenu()">Search</a>
+      <a routerLink="/wishlist" routerLinkActive="is-active" (click)="closeMenu()">
+        Wishlist
+        @if (isAuthenticated() && wishlistCount() > 0) {
+          <span class="ml-1 text-signal">({{ wishlistCount() }})</span>
+        }
+      </a>
+      @if (isAuthenticated()) {
+        <a routerLink="/bookings" routerLinkActive="is-active" (click)="closeMenu()">Bookings</a>
+      }
+
+      @if (isAuthenticated()) {
+        <a routerLink="/profile" routerLinkActive="is-active" (click)="closeMenu()">
+          {{ user()?.firstName || 'Account' }}
+        </a>
+        <button type="button" class="site-header__cta" (click)="logout()">Sign out</button>
+      } @else {
+        <a routerLink="/auth/login" class="site-header__cta" (click)="closeMenu()">Sign in</a>
+      }
+    </nav>
+  </div>
+</header>

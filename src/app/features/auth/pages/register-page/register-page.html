@@ -1,0 +1,81 @@
+<section class="mx-auto max-w-lg space-y-6 rounded-2xl border border-steel/25 bg-panel p-6 md:p-8">
+  <div class="space-y-2">
+    <p class="font-display text-sm uppercase tracking-[0.18em] text-signal">Account</p>
+    <h1 class="font-display text-3xl uppercase tracking-[0.04em] text-paper">Create account</h1>
+    <p class="text-sm text-steel">
+      Passwords are hashed with bcrypt. After signup you are signed in via secure cookies.
+    </p>
+  </div>
+
+  @if (error()) {
+    <p class="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+      {{ error() }}
+    </p>
+  }
+
+  <form class="space-y-4" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="grid gap-4 sm:grid-cols-2">
+      <label class="block space-y-1.5">
+        <span class="text-xs uppercase tracking-[0.14em] text-steel">First name</span>
+        <input
+          type="text"
+          formControlName="firstName"
+          class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+        />
+      </label>
+      <label class="block space-y-1.5">
+        <span class="text-xs uppercase tracking-[0.14em] text-steel">Last name</span>
+        <input
+          type="text"
+          formControlName="lastName"
+          class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+        />
+      </label>
+    </div>
+
+    <label class="block space-y-1.5">
+      <span class="text-xs uppercase tracking-[0.14em] text-steel">Email</span>
+      <input
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+      />
+    </label>
+
+    <label class="block space-y-1.5">
+      <span class="text-xs uppercase tracking-[0.14em] text-steel">Phone</span>
+      <input
+        type="tel"
+        formControlName="phone"
+        autocomplete="tel"
+        class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+        placeholder="9876543210"
+      />
+    </label>
+
+    <label class="block space-y-1.5">
+      <span class="text-xs uppercase tracking-[0.14em] text-steel">Password</span>
+      <input
+        type="password"
+        formControlName="password"
+        autocomplete="new-password"
+        class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+      />
+      <span class="text-xs text-steel">Min 8 chars, with upper, lower, and a number.</span>
+    </label>
+
+    <button
+      type="submit"
+      class="btn--primary inline-flex w-full items-center justify-center rounded-xl bg-signal px-4 py-3 font-display text-sm uppercase tracking-[0.12em] transition hover:bg-signal-deep disabled:opacity-60"
+      [disabled]="submitting()"
+    >
+      {{ submitting() ? 'Creating…' : 'Create account' }}
+    </button>
+  </form>
+
+  <p class="text-sm text-steel">
+    Already have an account?
+    <a routerLink="/auth/login" class="text-signal underline-offset-2 hover:underline">Sign in</a>
+  </p>
+</section>

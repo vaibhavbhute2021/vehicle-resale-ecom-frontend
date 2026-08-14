@@ -5,24 +5,51 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
+import http from 'node:http';
 import { join } from 'node:path';
+import { URL } from 'node:url';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+const angularApp = new AngularNodeAppEngine({
+  // Required by Angular SSR host validation (SSRF protection).
+  allowedHosts: ['localhost', '127.0.0.1'],
+});
 
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Proxy /api/* to the backend service (used in Docker / production SSR).
  */
+app.use('/api', (req, res) => {
+  const backendBase = process.env['BACKEND_URL'] ?? 'http://127.0.0.1:4000';
+  const target = new URL(req.originalUrl, backendBase);
+
+  const headers: http.OutgoingHttpHeaders = { ...req.headers, host: target.host };
+  delete headers['content-length'];
+
+  const proxyReq = http.request(
+    {
+      protocol: target.protocol,
+      hostname: target.hostname,
+      port: target.port,
+      path: `${target.pathname}${target.search}`,
+      method: req.method,
+      headers,
+    },
+    (proxyRes) => {
+      res.writeHead(proxyRes.statusCode ?? 502, proxyRes.headers);
+      proxyRes.pipe(res);
+    },
+  );
+
+  proxyReq.on('error', () => {
+    if (!res.headersSent) {
+      res.status(502).json({ success: false, message: 'API proxy unavailable' });
+    }
+  });
+
+  req.pipe(proxyReq);
+});
 
 /**
  * Serve static files from /browser
@@ -49,10 +76,10 @@ app.use((req, res, next) => {
 
 /**
  * Start the server if this module is the main entry point, or it is ran via PM2.
- * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
+ * The server listens on the port defined by the `PORT` environment variable, or defaults to 3000.
  */
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
-  const port = process.env['PORT'] || 4000;
+  const port = process.env['PORT'] || 3000;
   app.listen(port, (error) => {
     if (error) {
       throw error;

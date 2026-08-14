@@ -1,0 +1,106 @@
+<section class="space-y-8">
+  <div class="space-y-2">
+    <p class="font-display text-sm uppercase tracking-[0.18em] text-signal">Schedule</p>
+    <h1 class="font-display text-4xl uppercase tracking-[0.04em] text-paper md:text-5xl">Bookings</h1>
+    <p class="max-w-xl text-sm text-steel">
+      Your test-drive appointments. Book from any vehicle detail page.
+    </p>
+  </div>
+
+  @if (error()) {
+    <p class="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+      {{ error() }}
+    </p>
+  }
+
+  @if (loading()) {
+    <div class="space-y-4">
+      @for (_ of [1, 2, 3]; track $index) {
+        <div class="h-28 animate-pulse rounded-2xl border border-steel/20 bg-panel"></div>
+      }
+    </div>
+  } @else if (items().length === 0) {
+    <div class="rounded-2xl border border-dashed border-steel/40 bg-panel px-6 py-16 text-center">
+      <h2 class="font-display text-2xl uppercase tracking-wide text-paper">No bookings yet</h2>
+      <p class="mx-auto mt-2 max-w-md text-sm text-steel">
+        Open a vehicle and tap “Book test drive” to schedule a visit.
+      </p>
+      <a
+        routerLink="/vehicles"
+        class="btn--primary mt-6 inline-flex rounded-full bg-signal px-4 py-2.5 text-sm font-bold transition hover:brightness-110"
+      >
+        Browse vehicles
+      </a>
+    </div>
+  } @else {
+    <div class="space-y-4">
+      @for (item of items(); track item._id) {
+        <article class="grid gap-4 rounded-2xl border border-steel/25 bg-panel p-4 md:grid-cols-[7.5rem_1fr_auto] md:items-center">
+          @if (vehicleOf(item); as vehicle) {
+            <a [routerLink]="['/vehicles', vehicle._id]" class="overflow-hidden rounded-xl">
+              <img
+                [src]="getPrimaryImageUrl(vehicle.images)"
+                [alt]="titleOf(item)"
+                class="aspect-[4/3] h-full w-full object-cover md:h-24"
+              />
+            </a>
+          } @else {
+            <div class="rounded-xl bg-panel-elevated md:h-24"></div>
+          }
+
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <h2 class="font-display text-xl uppercase tracking-wide text-paper">
+                {{ titleOf(item) }}
+              </h2>
+              <span
+                class="rounded-full px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide"
+                [class.bg-signal]="item.status === 'Scheduled' || item.status === 'Rescheduled'"
+                [class.text-ink]="item.status === 'Scheduled' || item.status === 'Rescheduled'"
+                [class.bg-steel/30]="item.status === 'Cancelled' || item.status === 'NoShow'"
+                [class.text-steel]="item.status === 'Cancelled' || item.status === 'NoShow'"
+                [class.bg-sky-400/20]="item.status === 'Completed'"
+                [class.text-sky-300]="item.status === 'Completed'"
+              >
+                {{ item.status }}
+              </span>
+            </div>
+            <p class="text-sm text-steel">
+              {{ item.scheduledDate | date: 'mediumDate' }}
+              @if (item.scheduledTime) {
+                · {{ item.scheduledTime }}
+              }
+              @if (item.location?.city) {
+                · {{ item.location?.city }}
+              }
+            </p>
+            @if (vehicleOf(item); as vehicle) {
+              <p class="text-sm text-signal">{{ formatCurrency(vehicle.pricing.listedPrice) }}</p>
+            }
+          </div>
+
+          <div class="flex flex-wrap gap-2 md:justify-end">
+            @if (vehicleOf(item); as vehicle) {
+              <a
+                [routerLink]="['/vehicles', vehicle._id]"
+                class="rounded-full border border-steel/40 px-3.5 py-2 text-xs font-semibold text-paper transition hover:border-signal hover:text-signal"
+              >
+                View vehicle
+              </a>
+            }
+            @if (canCancel(item)) {
+              <button
+                type="button"
+                class="rounded-full border border-red-400/40 px-3.5 py-2 text-xs font-semibold text-red-200 transition hover:bg-red-500/10 disabled:opacity-60"
+                [disabled]="cancellingId() === item._id"
+                (click)="cancel(item)"
+              >
+                {{ cancellingId() === item._id ? 'Cancelling…' : 'Cancel' }}
+              </button>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

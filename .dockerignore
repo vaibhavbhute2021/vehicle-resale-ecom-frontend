@@ -1,0 +1,9 @@
+node_modules
+.angular
+dist
+.git
+.vscode
+*.md
+coverage
+.tmp
+.DS_Store

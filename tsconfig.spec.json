@@ -3,12 +3,27 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "types": [
-      "vitest/globals"
-    ]
+    "types": ["vitest/globals"],
+    "paths": {
+      "@core": ["./src/app/core/index.ts"],
+      "@core/guards": ["./src/app/core/guards/index.ts"],
+      "@core/interceptors": ["./src/app/core/interceptors/index.ts"],
+      "@core/services": ["./src/app/core/services/index.ts"],
+      "@core/layout": ["./src/app/core/layout/index.ts"],
+      "@core/*": ["./src/app/core/*"],
+      "@shared": ["./src/app/shared/index.ts"],
+      "@shared/constants": ["./src/app/shared/constants/index.ts"],
+      "@shared/models": ["./src/app/shared/models/index.ts"],
+      "@shared/utils": ["./src/app/shared/utils/index.ts"],
+      "@shared/validators": ["./src/app/shared/validators/index.ts"],
+      "@shared/components": ["./src/app/shared/components/index.ts"],
+      "@shared/directives": ["./src/app/shared/directives/index.ts"],
+      "@shared/pipes": ["./src/app/shared/pipes/index.ts"],
+      "@shared/*": ["./src/app/shared/*"],
+      "@features/*": ["./src/app/features/*"],
+      "@env/environment": ["./src/environments/environment.ts"],
+      "@env/*": ["./src/environments/*"]
+    }
   },
-  "include": [
-    "src/**/*.d.ts",
-    "src/**/*.spec.ts"
-  ]
+  "include": ["src/**/*.d.ts", "src/**/*.spec.ts"]
 }

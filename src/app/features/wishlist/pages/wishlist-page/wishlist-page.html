@@ -1,0 +1,55 @@
+<section class="space-y-8">
+  <div class="space-y-2">
+    <p class="font-display text-sm uppercase tracking-[0.18em] text-signal">Saved</p>
+    <h1 class="font-display text-4xl uppercase tracking-[0.04em] text-paper md:text-5xl">Wishlist</h1>
+    <p class="max-w-xl text-sm text-steel">
+      Vehicles you marked for later. Toggle the heart on any listing to add or remove.
+    </p>
+  </div>
+
+  @if (error()) {
+    <p class="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+      {{ error() }}
+    </p>
+  }
+
+  @if (loading()) {
+    <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      @for (_ of [1, 2, 3]; track $index) {
+        <div class="h-80 animate-pulse rounded-2xl border border-steel/20 bg-panel"></div>
+      }
+    </div>
+  } @else if (items().length === 0) {
+    <div class="rounded-2xl border border-dashed border-steel/40 bg-panel px-6 py-16 text-center">
+      <h2 class="font-display text-2xl uppercase tracking-wide text-paper">No saved vehicles yet</h2>
+      <p class="mx-auto mt-2 max-w-md text-sm text-steel">
+        Browse the inventory and tap the heart on cars you like.
+      </p>
+      <a
+        routerLink="/vehicles"
+        class="btn--primary mt-6 inline-flex rounded-full bg-signal px-4 py-2.5 text-sm font-bold transition hover:brightness-110"
+      >
+        Browse vehicles
+      </a>
+    </div>
+  } @else {
+    <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      @for (item of items(); track item._id) {
+        @if (vehicleOf(item); as vehicle) {
+          <div class="relative">
+            <button
+              type="button"
+              class="absolute right-3 top-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-steel/30 bg-ink/80 text-signal backdrop-blur-sm transition hover:border-signal hover:bg-ink"
+              title="Remove from wishlist"
+              (click)="remove(item, $event)"
+            >
+              <span class="sr-only">Remove</span>
+              ♥
+            </button>
+            <app-vehicle-card [vehicle]="vehicle" [showWishlistToggle]="false" />
+          </div>
+        }
+      }
+    </div>
+  }
+</section>

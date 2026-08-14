@@ -1,3 +1,90 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --color-ink: #0b1218;
+  --color-paper: #f4f7f5;
+  --color-steel: #6d7f8d;
+  --color-signal: #c6f34d;
+  --color-signal-deep: #8fbe1f;
+  --color-panel: #0f171f;
+  --color-panel-elevated: #15202b;
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Sora', sans-serif;
+}
+
+:root {
+  --color-ink: #0b1218;
+  --color-paper: #f4f7f5;
+  --color-steel: #6d7f8d;
+  --color-signal: #c6f34d;
+  --color-signal-deep: #8fbe1f;
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Sora', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/*
+  Lime/signal backgrounds need dark text.
+  Body uses near-white text, so links/buttons can inherit poor contrast.
+*/
+.bg-signal,
+.btn--primary,
+.site-header__cta,
+.site-header__cta:hover,
+.site-header__cta:focus,
+.site-header__cta.is-active,
+.site-header__nav a.site-header__cta {
+  color: #0b1218 !important;
+}
+
+/* Soft signal chips keep lime text */
+.bg-signal\/15 {
+  color: var(--color-signal) !important;
+}
+
+/* Routed pages render next to router-outlet */
+.app-shell__main > :not(router-outlet) {
+  display: block;
+}
+
+/* Non-home feature pages get a readable content frame */
+.app-shell__main > :not(router-outlet):not(app-home-page) {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+/* Shared form controls across the app */
+select option {
+  background: #15202b;
+  color: #f4f7f5;
+}

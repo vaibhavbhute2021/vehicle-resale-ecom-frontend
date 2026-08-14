@@ -1,0 +1,57 @@
+<section class="home-hero">
+  <div class="home-hero__media" aria-hidden="true">
+    <img
+      src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=80"
+      alt=""
+      class="home-hero__image"
+    />
+    <div class="home-hero__scrim"></div>
+  </div>
+
+  <div class="home-hero__content">
+    <p class="home-hero__brand">Vehicle Resale</p>
+    <h1>Drive home the right car, without the guesswork.</h1>
+    <p class="home-hero__lead">
+      Inspected listings, clear history, and end-to-end buying support for used cars that feel new to own.
+    </p>
+    <div class="home-hero__actions">
+      <a routerLink="/vehicles" class="btn btn--primary">Browse vehicles</a>
+      <a routerLink="/seller/sell" class="btn btn--ghost">Sell your car</a>
+    </div>
+  </div>
+</section>
+
+<section class="home-strip">
+  <div class="home-strip__item">
+    <h2>Verified stock</h2>
+    <p>Every listing is checked for papers, condition, and pricing fairness before it goes live.</p>
+  </div>
+  <div class="home-strip__item">
+    <h2>Compare with clarity</h2>
+    <p>Stack models side by side on mileage, ownership, fuel, and ownership cost.</p>
+  </div>
+  <div class="home-strip__item">
+    <h2>Book &amp; buy</h2>
+    <p>Schedule test drives, lock offers, and complete payments in one guided flow.</p>
+  </div>
+</section>
+
+@if (featuredVehicles().length) {
+  <section class="mx-auto max-w-[1200px] px-5 py-12 md:py-16">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="mb-1.5 font-display text-sm uppercase tracking-[0.16em] text-signal">Featured inventory</p>
+        <h2 class="font-display text-3xl uppercase tracking-[0.04em] text-paper md:text-4xl">
+          Cars ready to drive home
+        </h2>
+      </div>
+      <a routerLink="/vehicles" class="btn btn--ghost">View all vehicles</a>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      @for (vehicle of featuredVehicles(); track vehicle._id) {
+        <app-vehicle-card [vehicle]="vehicle" />
+      }
+    </div>
+  </section>
+}

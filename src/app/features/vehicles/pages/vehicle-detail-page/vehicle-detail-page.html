@@ -1,0 +1,224 @@
+@if (loading()) {
+  <div class="h-[28rem] animate-pulse rounded-2xl border border-steel/20 bg-panel"></div>
+} @else if (notFound() || !vehicle()) {
+  <section class="rounded-2xl border border-dashed border-steel/40 bg-panel px-6 py-16 text-center">
+    <h1 class="font-display text-3xl uppercase tracking-wide text-paper">Vehicle not found</h1>
+    <p class="mt-2 text-sm text-steel">{{ error() || 'This listing may have been sold or removed.' }}</p>
+    <a
+      routerLink="/vehicles"
+      class="mt-6 inline-flex rounded-full bg-signal px-4 py-2.5 text-sm font-bold text-ink transition hover:brightness-110"
+    >
+      Back to inventory
+    </a>
+  </section>
+} @else {
+  <section class="space-y-8">
+    <a routerLink="/vehicles" class="inline-flex text-sm font-medium text-steel transition hover:text-signal">
+      ← Back to vehicles
+    </a>
+
+    <div class="grid gap-8 lg:grid-cols-[1.35fr_1fr]">
+      <div class="overflow-hidden rounded-2xl border border-steel/25 bg-panel">
+        <img
+          [src]="image()"
+          [alt]="vehicle()!.manufacturingDetails.make + ' ' + vehicle()!.manufacturingDetails.model"
+          class="aspect-[16/10] w-full object-cover"
+        />
+      </div>
+
+      <div class="space-y-6">
+        <div class="space-y-3">
+          <div class="flex flex-wrap gap-2">
+            @if (vehicle()!.isCertified) {
+              <span class="rounded-full bg-signal/15 px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-signal">
+                Certified
+              </span>
+            }
+            @if (vehicle()!.isFeatured) {
+              <span class="rounded-full bg-signal px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-ink">
+                Featured
+              </span>
+            }
+            <span class="rounded-full bg-panel-elevated px-2.5 py-1 text-[0.7rem] font-semibold tracking-wide text-steel">
+              {{ vehicle()!.status }}
+            </span>
+          </div>
+
+          <h1 class="font-display text-4xl uppercase tracking-[0.04em] text-paper md:text-5xl">
+            {{ vehicle()!.manufacturingDetails.modelYear }}
+            {{ vehicle()!.manufacturingDetails.make }}
+            {{ vehicle()!.manufacturingDetails.model }}
+          </h1>
+          @if (vehicle()!.manufacturingDetails.variant) {
+            <p class="text-steel">{{ vehicle()!.manufacturingDetails.variant }}</p>
+          }
+          <p class="font-display text-3xl tracking-wide text-signal">
+            {{ formatCurrency(vehicle()!.pricing.listedPrice) }}
+          </p>
+          <p class="text-xs uppercase tracking-[0.14em] text-steel">
+            Listing {{ vehicle()!.listingId }}
+          </p>
+        </div>
+
+        <dl class="grid grid-cols-2 gap-3">
+          <div class="rounded-xl border border-steel/20 bg-panel px-3.5 py-3">
+            <dt class="text-[0.65rem] uppercase tracking-[0.14em] text-steel">Odometer</dt>
+            <dd class="mt-1 font-medium">{{ formatMileage(vehicle()!.history.odometerReadingKM) }}</dd>
+          </div>
+          <div class="rounded-xl border border-steel/20 bg-panel px-3.5 py-3">
+            <dt class="text-[0.65rem] uppercase tracking-[0.14em] text-steel">Fuel</dt>
+            <dd class="mt-1 font-medium">{{ vehicle()!.specifications.fuelType }}</dd>
+          </div>
+          <div class="rounded-xl border border-steel/20 bg-panel px-3.5 py-3">
+            <dt class="text-[0.65rem] uppercase tracking-[0.14em] text-steel">Transmission</dt>
+            <dd class="mt-1 font-medium">{{ vehicle()!.specifications.transmissionType }}</dd>
+          </div>
+          <div class="rounded-xl border border-steel/20 bg-panel px-3.5 py-3">
+            <dt class="text-[0.65rem] uppercase tracking-[0.14em] text-steel">Body</dt>
+            <dd class="mt-1 font-medium">{{ vehicle()!.specifications.bodyType || '—' }}</dd>
+          </div>
+          <div class="rounded-xl border border-steel/20 bg-panel px-3.5 py-3">
+            <dt class="text-[0.65rem] uppercase tracking-[0.14em] text-steel">Owners</dt>
+            <dd class="mt-1 font-medium">{{ vehicle()!.ownership.numberOfOwners }} ({{ vehicle()!.ownership.ownershipType }})</dd>
+          </div>
+          <div class="rounded-xl border border-steel/20 bg-panel px-3.5 py-3">
+            <dt class="text-[0.65rem] uppercase tracking-[0.14em] text-steel">Location</dt>
+            <dd class="mt-1 font-medium">{{ vehicle()!.location.city }}, {{ vehicle()!.location.state }}</dd>
+          </div>
+          <div class="rounded-xl border border-steel/20 bg-panel px-3.5 py-3">
+            <dt class="text-[0.65rem] uppercase tracking-[0.14em] text-steel">Color</dt>
+            <dd class="mt-1 font-medium">{{ vehicle()!.color.name }}</dd>
+          </div>
+          <div class="rounded-xl border border-steel/20 bg-panel px-3.5 py-3">
+            <dt class="text-[0.65rem] uppercase tracking-[0.14em] text-steel">Negotiable</dt>
+            <dd class="mt-1 font-medium">{{ vehicle()!.pricing.negotiable ? 'Yes' : 'No' }}</dd>
+          </div>
+        </dl>
+
+        <div class="flex flex-wrap gap-3">
+          <button
+            type="button"
+            class="inline-flex items-center gap-2 rounded-full border border-signal/60 bg-ink px-4 py-2.5 text-sm font-semibold text-signal transition hover:bg-signal hover:text-ink disabled:opacity-60"
+            [class.bg-signal]="saved()"
+            [class.text-ink]="saved()"
+            [disabled]="pending()"
+            (click)="toggleWishlist()"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              class="h-4 w-4"
+              aria-hidden="true"
+              [attr.fill]="saved() ? 'currentColor' : 'none'"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"
+              />
+            </svg>
+            {{ saved() ? 'Saved' : 'Save to wishlist' }}
+          </button>
+
+          <button
+            type="button"
+            class="btn--primary inline-flex rounded-full bg-signal px-4 py-2.5 text-sm font-bold transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+            [disabled]="!canBook()"
+            [attr.title]="bookBlockedReason() ?? 'Schedule a test drive'"
+            (click)="openBookingForm()"
+          >
+            Book test drive
+          </button>
+
+          <a
+            routerLink="/seller/sell"
+            class="inline-flex rounded-full border border-steel/40 px-4 py-2.5 text-sm font-semibold text-paper transition hover:border-signal hover:text-signal"
+          >
+            Sell your car
+          </a>
+        </div>
+
+        @if (bookingError()) {
+          <p class="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+            {{ bookingError() }}
+          </p>
+        }
+
+        @if (bookingSuccess()) {
+          <p class="rounded-xl border border-signal/30 bg-signal/10 px-3 py-2 text-sm text-signal">
+            {{ bookingSuccess() }}
+            <a routerLink="/bookings" class="ml-2 underline underline-offset-2">View bookings</a>
+          </p>
+        }
+
+        @if (showBookingForm()) {
+          <form
+            class="space-y-4 rounded-2xl border border-steel/25 bg-panel-elevated p-4"
+            [formGroup]="bookingForm"
+            (ngSubmit)="submitBooking()"
+          >
+            <div>
+              <p class="font-display text-sm uppercase tracking-[0.16em] text-signal">Schedule</p>
+              <h2 class="mt-1 font-display text-xl uppercase tracking-wide text-paper">Test drive</h2>
+              <p class="mt-1 text-xs text-steel">Pick a date and slot. We’ll confirm with the seller.</p>
+            </div>
+
+            @if (bookingError()) {
+              <p class="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+                {{ bookingError() }}
+              </p>
+            }
+
+            <label class="block space-y-1.5">
+              <span class="text-xs uppercase tracking-[0.14em] text-steel">Date</span>
+              <input
+                type="date"
+                formControlName="scheduledDate"
+                [attr.min]="minDate"
+                class="w-full rounded-xl border border-steel/30 bg-panel px-3.5 py-2.5 text-sm text-paper outline-none focus:border-signal"
+              />
+            </label>
+
+            <label class="block space-y-1.5">
+              <span class="text-xs uppercase tracking-[0.14em] text-steel">Time slot</span>
+              <select
+                formControlName="scheduledTime"
+                class="w-full rounded-xl border border-steel/30 bg-panel px-3.5 py-2.5 text-sm text-paper outline-none focus:border-signal"
+              >
+                <option value="" disabled>Select a slot</option>
+                @for (slot of timeSlots; track slot) {
+                  <option [value]="slot">{{ slot }}</option>
+                }
+              </select>
+            </label>
+
+            <label class="block space-y-1.5">
+              <span class="text-xs uppercase tracking-[0.14em] text-steel">Preferred city</span>
+              <input
+                type="text"
+                formControlName="city"
+                class="w-full rounded-xl border border-steel/30 bg-panel px-3.5 py-2.5 text-sm text-paper outline-none focus:border-signal"
+              />
+            </label>
+
+            <div class="flex flex-wrap gap-3">
+              <button
+                type="submit"
+                class="btn--primary rounded-full bg-signal px-4 py-2.5 text-sm font-bold disabled:opacity-60"
+                [disabled]="bookingSubmitting()"
+              >
+                {{ bookingSubmitting() ? 'Scheduling…' : 'Confirm booking' }}
+              </button>
+              <button
+                type="button"
+                class="rounded-full border border-steel/40 px-4 py-2.5 text-sm text-steel hover:text-paper"
+                (click)="showBookingForm.set(false)"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        }
+      </div>
+    </div>
+  </section>
+}

@@ -1,0 +1,130 @@
+<section class="mx-auto max-w-3xl space-y-8">
+  <div class="space-y-2 rounded-2xl border border-steel/25 bg-panel p-6 md:p-8">
+    <p class="font-display text-sm uppercase tracking-[0.18em] text-signal">Account</p>
+    <h1 class="font-display text-3xl uppercase tracking-[0.04em] text-paper">Profile</h1>
+    @if (user(); as u) {
+      <dl class="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+        <div>
+          <dt class="text-xs uppercase tracking-[0.14em] text-steel">Name</dt>
+          <dd class="text-paper">{{ u.firstName }} {{ u.lastName || '' }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-[0.14em] text-steel">Email</dt>
+          <dd class="text-paper">{{ u.email || '—' }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-[0.14em] text-steel">Phone</dt>
+          <dd class="text-paper">{{ u.countryCode || '+91' }} {{ u.phone }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs uppercase tracking-[0.14em] text-steel">Type</dt>
+          <dd class="text-paper">{{ u.userType }}</dd>
+        </div>
+      </dl>
+    } @else {
+      <p class="text-sm text-steel">
+        You are not signed in.
+        <a routerLink="/auth/login" class="text-signal underline-offset-2 hover:underline">Sign in</a>
+      </p>
+    }
+  </div>
+
+  <div class="space-y-4 rounded-2xl border border-steel/25 bg-panel p-6 md:p-8">
+    <div class="space-y-2">
+      <h2 class="font-display text-2xl uppercase tracking-[0.04em] text-paper">Two-factor auth</h2>
+      <p class="text-sm text-steel">
+        Protect your account with an authenticator app (TOTP). Secrets are encrypted at rest.
+      </p>
+      <p class="text-sm">
+        Status:
+        <span class="text-signal">{{ user()?.twoFactorEnabled ? 'Enabled' : 'Disabled' }}</span>
+      </p>
+    </div>
+
+    @if (message()) {
+      <p class="rounded-xl border border-signal/30 bg-signal/10 px-3 py-2 text-sm text-signal">
+        {{ message() }}
+      </p>
+    }
+    @if (error()) {
+      <p class="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+        {{ error() }}
+      </p>
+    }
+
+    @if (!user()?.twoFactorEnabled) {
+      <button
+        type="button"
+        class="btn--primary rounded-xl bg-signal px-4 py-2.5 font-display text-sm uppercase tracking-[0.12em] hover:bg-signal-deep disabled:opacity-60"
+        [disabled]="busy()"
+        (click)="startSetup()"
+      >
+        {{ setupQr() ? 'Regenerate QR' : 'Set up 2FA' }}
+      </button>
+
+      @if (setupQr()) {
+        <div class="grid gap-4 md:grid-cols-[auto_1fr] md:items-start">
+          <img [src]="setupQr()!" alt="2FA QR code" class="h-44 w-44 rounded-xl bg-white p-2" />
+          <div class="space-y-3">
+            <p class="break-all text-xs text-steel">Secret: {{ setupSecret() }}</p>
+            <form class="space-y-3" [formGroup]="enableForm" (ngSubmit)="enable2fa()">
+              <label class="block space-y-1.5">
+                <span class="text-xs uppercase tracking-[0.14em] text-steel">Confirm code</span>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  formControlName="code"
+                  class="w-full max-w-xs rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm tracking-[0.3em] text-paper outline-none focus:border-signal"
+                />
+              </label>
+              <button
+                type="submit"
+                class="btn--primary rounded-xl bg-signal px-4 py-2.5 font-display text-sm uppercase tracking-[0.12em] hover:bg-signal-deep disabled:opacity-60"
+                [disabled]="busy()"
+              >
+                Enable 2FA
+              </button>
+            </form>
+          </div>
+        </div>
+      }
+    } @else {
+      <form class="max-w-md space-y-3" [formGroup]="disableForm" (ngSubmit)="disable2fa()">
+        <label class="block space-y-1.5">
+          <span class="text-xs uppercase tracking-[0.14em] text-steel">Password</span>
+          <input
+            type="password"
+            formControlName="password"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none focus:border-signal"
+          />
+        </label>
+        <label class="block space-y-1.5">
+          <span class="text-xs uppercase tracking-[0.14em] text-steel">Authenticator / backup code</span>
+          <input
+            type="text"
+            formControlName="code"
+            class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none focus:border-signal"
+          />
+        </label>
+        <button
+          type="submit"
+          class="rounded-xl border border-red-400/50 px-4 py-2.5 text-sm text-red-200 transition hover:bg-red-500/10 disabled:opacity-60"
+          [disabled]="busy()"
+        >
+          Disable 2FA
+        </button>
+      </form>
+    }
+
+    @if (backupCodes(); as codes) {
+      <div class="rounded-xl border border-steel/30 bg-panel-elevated p-4">
+        <p class="mb-2 text-xs uppercase tracking-[0.14em] text-steel">Backup codes (shown once)</p>
+        <ul class="grid grid-cols-2 gap-2 font-mono text-sm text-paper">
+          @for (code of codes; track code) {
+            <li>{{ code }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>

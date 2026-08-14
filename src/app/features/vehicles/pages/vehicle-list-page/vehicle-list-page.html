@@ -1,0 +1,105 @@
+<section class="space-y-8">
+  <header class="flex flex-wrap items-end justify-between gap-4">
+    <div class="space-y-3">
+      <p class="font-display text-sm uppercase tracking-[0.18em] text-signal">Inventory</p>
+      <h1 class="font-display text-4xl uppercase tracking-[0.04em] text-paper md:text-5xl">
+        Browse vehicles
+      </h1>
+      <p class="max-w-2xl text-sm leading-relaxed text-steel md:text-base">
+        Live listings from MongoDB. Filter by make, fuel, and city — or list your car for a free inspection call.
+      </p>
+    </div>
+
+    <a
+      routerLink="/seller/sell"
+      class="inline-flex rounded-full bg-signal px-4 py-2.5 text-sm font-bold text-ink transition hover:brightness-110"
+    >
+      Sell your car
+    </a>
+  </header>
+
+  <form [formGroup]="filtersForm" class="grid gap-3 rounded-2xl border border-steel/25 bg-panel p-4 md:grid-cols-4">
+    <label class="block space-y-2">
+      <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Make</span>
+      <input
+        type="search"
+        formControlName="search"
+        class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition placeholder:text-steel focus:border-signal"
+        placeholder="Hyundai, Tata, Honda..."
+      />
+    </label>
+
+    <label class="block space-y-2">
+      <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Fuel</span>
+      <select
+        formControlName="fuelType"
+        class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+      >
+        @for (option of fuelOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="block space-y-2">
+      <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">City</span>
+      <input
+        type="text"
+        formControlName="city"
+        class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition placeholder:text-steel focus:border-signal"
+        placeholder="Pune, Mumbai..."
+      />
+    </label>
+
+    <label class="block space-y-2">
+      <span class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-steel">Status</span>
+      <select
+        formControlName="status"
+        class="w-full rounded-xl border border-steel/30 bg-panel-elevated px-3.5 py-2.5 text-sm text-paper outline-none transition focus:border-signal"
+      >
+        @for (option of statusOptions; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+  </form>
+
+  @if (error()) {
+    <div class="rounded-2xl border border-red-400/40 bg-red-500/10 px-5 py-4 text-sm text-red-200">
+      {{ error() }}
+    </div>
+  }
+
+  @if (loading()) {
+    <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      @for (skeleton of [1, 2, 3, 4, 5, 6]; track skeleton) {
+        <div class="h-[24rem] animate-pulse rounded-2xl border border-steel/20 bg-panel"></div>
+      }
+    </div>
+  } @else if (vehicles().length === 0) {
+    <div class="rounded-2xl border border-dashed border-steel/40 bg-panel px-6 py-16 text-center">
+      <h2 class="font-display text-2xl uppercase tracking-wide text-paper">No vehicles found</h2>
+      <p class="mt-2 text-sm text-steel">Adjust filters or be the first to list a car for sale.</p>
+      <a
+        routerLink="/seller/sell"
+        class="mt-6 inline-flex rounded-full bg-signal px-4 py-2.5 text-sm font-bold text-ink transition hover:brightness-110"
+      >
+        Add your vehicle
+      </a>
+    </div>
+  } @else {
+    <div class="flex items-center justify-between gap-3">
+      <p class="text-sm text-steel">
+        Showing
+        <span class="font-semibold text-paper">{{ vehicles().length }}</span>
+        vehicles
+      </p>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+      @for (vehicle of vehicles(); track vehicle._id) {
+        <app-vehicle-card [vehicle]="vehicle" />
+      }
+    </div>
+  }
+</section>
